@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Analizador Silábico — Pegar palabras</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>Analizador Silábico — Proyecto Final</h1>
+    </header>
+
+    <section class="card">
+      <h2>Ingresar palabras</h2>
+      <form method="post">
+        <textarea name="words" rows="8" placeholder="Ejemplo:
+autonomia
+murcielago
+teatro" class="textarea"></textarea>
+        <div style="margin-top:10px;">
+          <button type="submit" class="btn">Analizar y generar TXT</button>
+          <button type="reset" class="btn secondary">Limpiar</button>
+        </div>
+      </form>
+      {% if message %}
+        <p class="muted">{{ message }}</p>
+      {% endif %}
+      <p class="small">IMPORTANTE: si no pegas palabras no se generará el archivo de salida.</p>
+    </section>
+
+    <section class="card">
+      <h2>Resultados</h2>
+
+      {% if file_generated %}
+        <p class="small">Archivo generado: <strong>{{ output_file }}</strong>
+          <a class="link" href="{{ url_for('download', filename=output_file) }}">[Descargar tokens_salida.txt]</a>
+        </p>
+      {% else %}
+        <p class="small muted">Aún no se ha generado un archivo. Pega palabras y pulsa "Analizar y generar TXT".</p>
+      {% endif %}
+
+      {% if results %}
+      <table class="results">
+        <thead>
+          <tr>
+            <th>Palabra</th>
+            <th>Separación</th>
+            <th>Reglas aplicadas</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for word, sep, rules in results %}
+            <tr>
+              <td>{{ word }}</td>
+              <td>{{ sep }}</td>
+              <td>
+                <ul class="rules">
+                  {% for r in rules %}
+                    <li>{{ r }}</li>
+                  {% endfor %}
+                </ul>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+        <p class="small muted">No hay resultados para mostrar.</p>
+      {% endif %}
+    </section>
+
+    <footer class="footer">
+      <p class="muted small">Reglas: diptongo/hiato/triptongo, dígrafos (ch,ll,rr), clusters consonánticos VCV/VCCV/VCCCV.</p>
+    </footer>
+  </main>
+</body>
+</html>
